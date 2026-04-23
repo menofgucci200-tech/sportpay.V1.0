@@ -6,15 +6,15 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2 group">
-                        <img src="/logo.jpeg" alt="SportPay" class="h-8 w-8 rounded-lg object-cover shadow-md group-hover:scale-110 transition-all">
-                        <span class="font-bold text-xl tracking-tight text-gray-900 group-hover:text-emerald-600 transition-colors">SportPay</span>
+                        <img src="/logo.jpeg" alt="SportPay" class="h-10 w-10 rounded-lg object-cover shadow-md group-hover:scale-110 transition-all border border-gray-100">
+                        <span class="font-bold text-xl tracking-tight text-gray-900 group-hover:text-brand-primary transition-colors">SportPay</span>
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="!border-emerald-500 !text-gray-900 font-semibold">
-                        {{ __('app.dashboard') }}
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="!border-brand-primary !text-gray-900 font-semibold">
+                        Tableau de bord
                     </x-nav-link>
                 </div>
             </div>
@@ -28,8 +28,8 @@
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm leading-4 font-medium rounded-full text-gray-700 bg-gray-50 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition ease-in-out duration-150 shadow-sm">
-                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs mr-2 uppercase">
+                        <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm leading-4 font-medium rounded-full text-gray-700 bg-gray-50 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 transition ease-in-out duration-150 shadow-sm">
+                            <div class="w-6 h-6 rounded-full bg-brand-primary/10 text-brand-primary flex items-center justify-center font-bold text-xs mr-2 uppercase">
                                 {{ substr(Auth::user()->name, 0, 1) }}
                             </div>
                             <div class="font-semibold">{{ Auth::user()->name }}</div>
@@ -44,12 +44,12 @@
 
                     <x-slot name="content">
                         <div class="px-4 py-3 border-b border-gray-100">
-                            <p class="text-sm text-gray-500">{{ __('app.signed_in_as') }}</p>
+                            <p class="text-sm text-gray-500">Connecté en tant que</p>
                             <p class="text-sm font-medium text-gray-900 truncate">{{ Auth::user()->email }}</p>
                         </div>
                         
-                        <x-dropdown-link :href="route('profile.edit')" class="hover:bg-emerald-50 hover:text-emerald-700 transition-colors">
-                            {{ __('app.profile') }}
+                        <x-dropdown-link :href="route('profile.edit')" class="hover:bg-brand-primary/5 hover:text-brand-primary transition-colors">
+                            Mon profil
                         </x-dropdown-link>
 
                         <!-- Authentication -->
@@ -60,7 +60,7 @@
                                     onclick="event.preventDefault();
                                                 this.closest('form').submit();"
                                     class="hover:bg-red-50 hover:text-red-700 transition-colors">
-                                {{ __('app.logout') }}
+                                Se déconnecter
                             </x-dropdown-link>
                         </form>
                     </x-slot>
@@ -82,8 +82,8 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden bg-white border-b border-gray-200 shadow-lg">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-emerald-600 bg-emerald-50 border-emerald-500">
-                {{ __('app.dashboard') }}
+            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-brand-primary bg-brand-primary/5 border-brand-primary">
+                Tableau de bord
             </x-responsive-nav-link>
         </div>
 
@@ -91,7 +91,7 @@
         <div class="pt-4 pb-1 border-t border-gray-200">
             <div class="px-4 flex items-center">
                 <div class="flex-shrink-0">
-                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg uppercase">
+                    <div class="w-10 h-10 rounded-full bg-brand-primary/10 text-brand-primary flex items-center justify-center font-bold text-lg uppercase">
                         {{ substr(Auth::user()->name, 0, 1) }}
                     </div>
                 </div>
@@ -103,14 +103,14 @@
 
             <div class="mt-3 space-y-1">
                 <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('app.profile') }}
+                    Mon profil
                 </x-responsive-nav-link>
 
                 <!-- Language links (mobile) -->
                 <div class="px-4 py-2 flex items-center gap-3">
-                    <span class="text-sm text-gray-500">{{ __('app.language') }} :</span>
-                    <a href="{{ route('language.switch', 'fr') }}" class="text-sm {{ app()->getLocale() === 'fr' ? 'font-bold text-emerald-600' : 'text-gray-600' }}">🇫🇷 FR</a>
-                    <a href="{{ route('language.switch', 'en') }}" class="text-sm {{ app()->getLocale() === 'en' ? 'font-bold text-emerald-600' : 'text-gray-600' }}">🇬🇧 EN</a>
+                    <span class="text-sm text-gray-500">Langue :</span>
+                    <a href="{{ route('language.switch', 'fr') }}" class="text-sm {{ app()->getLocale() === 'fr' ? 'font-bold text-brand-primary' : 'text-gray-600' }}">🇫🇷 FR</a>
+                    <a href="{{ route('language.switch', 'en') }}" class="text-sm {{ app()->getLocale() === 'en' ? 'font-bold text-brand-primary' : 'text-gray-600' }}">🇬🇧 EN</a>
                 </div>
 
                 <!-- Authentication -->
@@ -121,7 +121,7 @@
                             onclick="event.preventDefault();
                                         this.closest('form').submit();"
                             class="text-red-600 hover:bg-red-50 hover:border-red-500">
-                        {{ __('app.logout') }}
+                        Se déconnecter
                     </x-responsive-nav-link>
                 </form>
             </div>

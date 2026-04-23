@@ -12,6 +12,17 @@ class AppLayout extends Component
      */
     public function render(): View
     {
+        $user = auth()->user();
+        
+        if ($user) {
+            if ($user->hasRole('admin')) {
+                return view('layouts.admin');
+            }
+            if ($user->hasAnyRole(['federation', 'club'])) {
+                return view('layouts.organization');
+            }
+        }
+
         return view('layouts.app');
     }
 }

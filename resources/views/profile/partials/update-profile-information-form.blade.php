@@ -1,11 +1,11 @@
 <section>
     <header>
         <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Profile Information') }}
+            Informations du profil
         </h2>
 
         <p class="mt-1 text-sm text-gray-600">
-            {{ __("Update your account's profile information and email address.") }}
+            Mettez à jour les informations de profil et l'adresse e-mail de votre compte.
         </p>
     </header>
 
@@ -19,20 +19,20 @@
 
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
-                <x-input-label for="name" :value="__('Name')" />
+                <x-input-label for="name" value="Nom complet" />
                 <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
                 <x-input-error class="mt-2" :messages="$errors->get('name')" />
             </div>
 
             <div>
-                <x-input-label for="phone" :value="__('Phone Number')" />
+                <x-input-label for="phone" value="Numéro de téléphone" />
                 <x-text-input id="phone" name="phone" type="tel" class="mt-1 block w-full" :value="old('phone', $user->phone)" autocomplete="tel" placeholder="+225 00 00 00 00" />
                 <x-input-error class="mt-2" :messages="$errors->get('phone')" />
             </div>
         </div>
 
         <div>
-            <x-input-label for="email" :value="__('Email')" />
+            <x-input-label for="email" value="Adresse e-mail" />
             <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
@@ -62,9 +62,9 @@
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
             <!-- Sport Selection -->
             <div>
-                <x-input-label for="sport_id" :value="__('Sport')" />
+                <x-input-label for="sport_id" value="Sport" />
                 <select id="sport_id" name="sport_id" class="border-gray-300 focus:border-brand-primary focus:ring-brand-primary rounded-lg shadow-sm transition-colors duration-200 block w-full sm:text-sm py-2.5 px-3 hover:border-brand-primary mt-1">
-                    <option value="">Select your sport</option>
+                    <option value="">Sélectionnez votre sport</option>
                     @foreach($sports as $sport)
                         <option value="{{ $sport->id }}" {{ old('sport_id', $user->sport_id) == $sport->id ? 'selected' : '' }}>
                             {{ $sport->name }}
@@ -76,9 +76,9 @@
 
             <!-- Federation Selection -->
             <div>
-                <x-input-label for="federation_id" :value="__('Federation')" />
+                <x-input-label for="federation_id" value="Fédération" />
                 <select id="federation_id" name="federation_id" class="border-gray-300 focus:border-brand-primary focus:ring-brand-primary rounded-lg shadow-sm transition-colors duration-200 block w-full sm:text-sm py-2.5 px-3 hover:border-brand-primary mt-1">
-                    <option value="">No Federation</option>
+                    <option value="">Aucune Fédération</option>
                     @foreach($federations as $fed)
                         <option value="{{ $fed->id }}" {{ old('federation_id', $user->federation_id) == $fed->id ? 'selected' : '' }}>
                             {{ $fed->name }}
@@ -90,9 +90,9 @@
 
             <!-- Club Selection -->
             <div>
-                <x-input-label for="club_id" :value="__('Club')" />
+                <x-input-label for="club_id" value="Club" />
                 <select id="club_id" name="club_id" class="border-gray-300 focus:border-brand-primary focus:ring-brand-primary rounded-lg shadow-sm transition-colors duration-200 block w-full sm:text-sm py-2.5 px-3 hover:border-brand-primary mt-1">
-                    <option value="">Independent (No Club)</option>
+                    <option value="">Indépendant (Sans Club)</option>
                     @foreach($clubs as $club)
                         <option value="{{ $club->id }}" {{ old('club_id', $user->club_id) == $club->id ? 'selected' : '' }}>
                             {{ $club->name }}
@@ -104,7 +104,7 @@
         </div>
 
         <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
-            <x-primary-button class="bg-brand-primary hover:bg-brand-secondary focus:ring-brand-primary">{{ __('Save Changes') }}</x-primary-button>
+            <x-primary-button class="bg-brand-primary hover:bg-brand-secondary focus:ring-brand-primary">Enregistrer les modifications</x-primary-button>
 
             @if (session('status') === 'profile-updated')
                 <p
@@ -113,7 +113,7 @@
                     x-transition
                     x-init="setTimeout(() => show = false, 2000)"
                     class="text-sm text-green-600 font-medium"
-                >{{ __('Saved successfully.') }}</p>
+                >Enregistré avec succès.</p>
             @endif
         </div>
     </form>

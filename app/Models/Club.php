@@ -37,4 +37,9 @@ class Club extends Model
     {
         return $this->belongsTo(Sport::class);
     }
+
+    public function publications()
+    {
+        return $this->morphMany(Publication::class, 'publisher');
+    }
 }

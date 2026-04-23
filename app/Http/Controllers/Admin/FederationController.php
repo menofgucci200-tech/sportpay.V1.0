@@ -10,14 +10,16 @@ class FederationController extends Controller
 {
     public function index()
     {
-        $federations = Federation::withCount(['clubs', 'users'])->paginate(10);
-        return view('admin.federations.index', compact('federations'));
+        $federations = Federation::with('sport')->withCount(['clubs', 'users'])->paginate(10);
+        $sports = \App\Models\Sport::orderBy('name')->get();
+        return view('admin.federations.index', compact('federations', 'sports'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'sport_id' => 'required|exists:sports,id',
             'primary_color' => 'nullable|string|max:7',
             'secondary_color' => 'nullable|string|max:7',
             'email' => 'required|email|unique:users,email',
@@ -26,6 +28,7 @@ class FederationController extends Controller
 
         $federation = Federation::create([
             'name' => $validated['name'],
+            'sport_id' => $validated['sport_id'],
             'primary_color' => $validated['primary_color'],
             'secondary_color' => $validated['secondary_color'],
         ]);
@@ -35,6 +38,7 @@ class FederationController extends Controller
             'email' => $validated['email'],
             'password' => \Illuminate\Support\Facades\Hash::make($validated['password']),
             'federation_id' => $federation->id,
+            'sport_id' => $federation->sport_id,
         ]);
 
         $user->assignRole('federation');
@@ -46,6 +50,7 @@ class FederationController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'sport_id' => 'required|exists:sports,id',
             'primary_color' => 'nullable|string|max:7',
             'secondary_color' => 'nullable|string|max:7',
         ]);

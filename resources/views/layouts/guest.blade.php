@@ -69,13 +69,13 @@
                         </a>
                         
                         @if(request()->routeIs('login'))
-                            <h2 class="text-3xl font-extrabold text-gray-900">{{ __('app.welcome_back') }}</h2>
-                            <p class="mt-2 text-sm text-gray-600">{{ __('app.sign_in_details') }}</p>
+                            <h2 class="text-3xl font-extrabold text-gray-900">Bon retour</h2>
+                            <p class="mt-2 text-sm text-gray-600">Veuillez entrer vos identifiants pour vous connecter.</p>
                         @elseif(request()->routeIs('register'))
-                            <h2 class="text-3xl font-extrabold text-gray-900">{{ __('app.create_account') }}</h2>
-                            <p class="mt-2 text-sm text-gray-600">{{ __('app.join_athletes') }}</p>
+                            <h2 class="text-3xl font-extrabold text-gray-900">Créer un compte</h2>
+                            <p class="mt-2 text-sm text-gray-600">Rejoignez des milliers d'athlètes et de clubs.</p>
                         @else
-                            <h2 class="text-3xl font-extrabold text-gray-900">{{ __('app.authentication') }}</h2>
+                            <h2 class="text-3xl font-extrabold text-gray-900">Authentification</h2>
                         @endif
                     </div>
 
@@ -119,9 +119,9 @@
                             </div>
                         </div>
 
-                        <h3 class="text-3xl font-bold text-gray-900 mb-4">{{ __('app.manage_sport_digitally', [], 'fr') != 'app.manage_sport_digitally' ? __('app.manage_sport_digitally') : 'Gérez votre sport' }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-blue-600">{{ app()->getLocale() === 'fr' ? 'numériquement' : 'digitally' }}</span></h3>
-                        <p class="text-gray-600 text-lg leading-relaxed">
-                            {{ app()->getLocale() === 'fr' ? 'SportPay simplifie les paiements, la gestion des licences et des fédérations sur une seule plateforme.' : 'SportPay streamlines payments, licensing, and federation management in one unified platform.' }}
+                        <h3 class="text-3xl font-bold text-gray-900 mb-4">Gérez votre sport numériquement</h3>
+                        <p class="text-lg text-gray-600">
+                            SportPay simplifie les paiements, la gestion des licences et des fédérations sur une seule plateforme.
                         </p>
                     </div>
                 </div>

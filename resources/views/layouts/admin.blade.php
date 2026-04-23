@@ -58,17 +58,20 @@
                     
                     <div class="mt-5 h-0 flex-1 overflow-y-auto">
                         <nav class="space-y-1 px-2">
-                            <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'bg-emerald-600 text-white' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-base font-medium">
-                                Dashboard
+                            <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'bg-orange-600 text-white' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-base font-medium">
+                                Tableau de bord
                             </a>
-                            <a href="{{ route('admin.federations.index') }}" class="{{ request()->routeIs('admin.federations.*') ? 'bg-emerald-600 text-white' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-base font-medium">
+                            <a href="{{ route('admin.federations.index') }}" class="{{ request()->routeIs('admin.federations.*') ? 'bg-orange-600 text-white' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-base font-medium">
                                 Fédérations
                             </a>
-                            <a href="{{ route('admin.clubs.index') }}" class="{{ request()->routeIs('admin.clubs.*') ? 'bg-emerald-600 text-white' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-base font-medium">
+                            <a href="{{ route('admin.clubs.index') }}" class="{{ request()->routeIs('admin.clubs.*') ? 'bg-orange-600 text-white' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-base font-medium">
                                 Clubs
                             </a>
-                            <a href="{{ route('admin.athletes.index') }}" class="{{ request()->routeIs('admin.athletes.*') ? 'bg-emerald-600 text-white' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-base font-medium">
+                            <a href="{{ route('admin.athletes.index') }}" class="{{ request()->routeIs('admin.athletes.*') ? 'bg-orange-600 text-white' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-base font-medium">
                                 Athlètes
+                            </a>
+                            <a href="{{ route('admin.publications.index') }}" class="{{ request()->routeIs('admin.publications.*') ? 'bg-orange-600 text-white' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-base font-medium">
+                                Mes Publications
                             </a>
                         </nav>
                     </div>
@@ -81,32 +84,36 @@
             <div class="flex min-h-0 flex-1 flex-col bg-slate-900">
                 <div class="flex h-16 shrink-0 items-center bg-slate-950 px-4 border-b border-slate-800">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
-                        <img src="/logo.jpeg" alt="SportPay" class="h-8 w-8 rounded-md object-cover">
-                        <span class="font-bold text-xl text-white">SportPay <span class="text-emerald-500 text-xs uppercase ml-1">Admin</span></span>
+                        <img src="/logo.jpeg" alt="SportPay" class="h-10 w-10 rounded-md object-cover shadow-sm">
+                        <span class="font-bold text-xl text-white">SportPay <span class="text-orange-500 text-xs uppercase ml-1">Admin</span></span>
                     </a>
                 </div>
                 <div class="flex flex-1 flex-col overflow-y-auto">
                     <nav class="flex-1 space-y-1 px-2 py-4">
-                        <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'bg-emerald-600 text-white shadow-md' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-sm font-medium transition-colors">
+                        <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'bg-orange-600 text-white shadow-md' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-sm font-medium transition-colors">
                             <svg class="mr-3 h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
-                            Dashboard
+                            Tableau de bord
                         </a>
                         
                         <div class="pt-4 pb-2">
-                            <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Organizations</p>
+                            <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Organisations</p>
                         </div>
                         
-                        <a href="{{ route('admin.federations.index') }}" class="{{ request()->routeIs('admin.federations.*') ? 'bg-emerald-600 text-white shadow-md' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-sm font-medium transition-colors">
+                        <a href="{{ route('admin.federations.index') }}" class="{{ request()->routeIs('admin.federations.*') ? 'bg-orange-600 text-white shadow-md' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-sm font-medium transition-colors">
                             <svg class="mr-3 h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
                             Fédérations
                         </a>
-                        <a href="{{ route('admin.clubs.index') }}" class="{{ request()->routeIs('admin.clubs.*') ? 'bg-emerald-600 text-white shadow-md' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-sm font-medium transition-colors">
+                        <a href="{{ route('admin.clubs.index') }}" class="{{ request()->routeIs('admin.clubs.*') ? 'bg-orange-600 text-white shadow-md' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-sm font-medium transition-colors">
                             <svg class="mr-3 h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
                             Clubs
                         </a>
-                        <a href="{{ route('admin.athletes.index') }}" class="{{ request()->routeIs('admin.athletes.*') ? 'bg-emerald-600 text-white shadow-md' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-sm font-medium transition-colors">
+                        <a href="{{ route('admin.athletes.index') }}" class="{{ request()->routeIs('admin.athletes.*') ? 'bg-orange-600 text-white shadow-md' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-sm font-medium transition-colors">
                             <svg class="mr-3 h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                             Athlètes
+                        </a>
+                        <a href="{{ route('admin.publications.index') }}" class="{{ request()->routeIs('admin.publications.*') ? 'bg-orange-600 text-white shadow-md' : 'text-gray-300 hover:bg-slate-800 hover:text-white' }} group flex items-center rounded-md px-2 py-2 text-sm font-medium transition-colors">
+                            <svg class="mr-3 h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
+                            Mes Publications
                         </a>
                     </nav>
                 </div>
@@ -129,13 +136,15 @@
                             </h2>
                         @endisset
                     </div>
-                    <div class="ml-4 flex items-center md:ml-6">
+                    <div class="ml-4 flex items-center md:ml-6 gap-4">
+                        <x-language-switcher />
+
                         <!-- User Dropdown -->
                         <x-dropdown align="right" width="48">
                             <x-slot name="trigger">
-                                <button class="flex items-center rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2">
+                                <button class="flex items-center rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">
                                     <span class="sr-only">Open user menu</span>
-                                    <div class="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold">
+                                    <div class="h-8 w-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold">
                                         {{ substr(Auth::user()->name ?? 'A', 0, 1) }}
                                     </div>
                                     <span class="ml-2 hidden text-sm font-medium text-gray-700 lg:block">{{ Auth::user()->name ?? 'Admin' }}</span>
@@ -146,10 +155,10 @@
                             </x-slot>
 
                             <x-slot name="content">
-                                <x-dropdown-link :href="route('profile.edit')">{{ __('Profile') }}</x-dropdown-link>
+                                <x-dropdown-link :href="route('profile.edit')">Mon profil</x-dropdown-link>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
-                                    <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">{{ __('Log Out') }}</x-dropdown-link>
+                                    <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">Se déconnecter</x-dropdown-link>
                                 </form>
                             </x-slot>
                         </x-dropdown>

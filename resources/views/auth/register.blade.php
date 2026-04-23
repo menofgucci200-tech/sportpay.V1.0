@@ -16,14 +16,14 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- Name -->
             <div class="group">
-                <x-input-label for="name" :value="__('Full Name')" class="group-focus-within:text-emerald-600 transition-colors" />
+                <x-input-label for="name" value="Nom complet" class="group-focus-within:text-emerald-600 transition-colors" />
                 <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
                 <x-input-error :messages="$errors->get('name')" class="mt-2" />
             </div>
 
             <!-- Phone Number -->
             <div class="group">
-                <x-input-label for="phone" :value="__('Phone Number')" class="group-focus-within:text-emerald-600 transition-colors" />
+                <x-input-label for="phone" value="Numéro de téléphone" class="group-focus-within:text-emerald-600 transition-colors" />
                 <x-text-input id="phone" class="block mt-1 w-full" type="tel" name="phone" :value="old('phone')" autocomplete="tel" placeholder="+225 00 00 00 00" />
                 <x-input-error :messages="$errors->get('phone')" class="mt-2" />
             </div>
@@ -31,7 +31,7 @@
 
         <!-- Email Address -->
         <div class="group">
-            <x-input-label for="email" :value="__('Email Address')" class="group-focus-within:text-emerald-600 transition-colors" />
+            <x-input-label for="email" value="Adresse e-mail" class="group-focus-within:text-emerald-600 transition-colors" />
             <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
@@ -40,9 +40,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- Sport Selection -->
             <div class="group">
-                <x-input-label for="sport_id" :value="__('Sport')" class="group-focus-within:text-emerald-600 transition-colors" />
+                <x-input-label for="sport_id" value="Sport" class="group-focus-within:text-emerald-600 transition-colors" />
                 <select x-model="selectedSportId" name="sport_id" id="sport_id" required class="border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 rounded-lg shadow-sm transition-colors duration-200 block w-full sm:text-sm py-2.5 px-3 hover:border-emerald-400 mt-1">
-                    <option value="">Select your sport</option>
+                    <option value="">Sélectionnez votre sport</option>
                     <template x-for="sport in sports" :key="sport.id">
                         <option :value="sport.id" x-text="sport.name"></option>
                     </template>
@@ -52,7 +52,7 @@
 
             <!-- Club -->
             <div class="group">
-                <x-input-label for="club_id" :value="__('Club (Optionnel)')" class="group-focus-within:text-emerald-600 transition-colors" />
+                <x-input-label for="club_id" value="Club (Optionnel)" class="group-focus-within:text-emerald-600 transition-colors" />
                 <select name="club_id" id="club_id" class="border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 rounded-lg shadow-sm transition-colors duration-200 block w-full sm:text-sm py-2.5 px-3 hover:border-emerald-400 mt-1" :disabled="!selectedSportId">
                     <option value="" x-text="selectedSportId ? (activeClubs.length ? 'Choisir un club...' : 'Aucun club pour ce sport') : 'Sélectionnez d\'abord un sport'"></option>
                     <template x-for="club in activeClubs" :key="club.id">
@@ -65,7 +65,7 @@
 
         <!-- Federation -->
         <div class="group">
-            <x-input-label for="federation_id" :value="__('Fédération (Optionnelle)')" class="group-focus-within:text-emerald-600 transition-colors" />
+            <x-input-label for="federation_id" value="Fédération (Optionnelle)" class="group-focus-within:text-emerald-600 transition-colors" />
             <select name="federation_id" id="federation_id" class="border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 rounded-lg shadow-sm transition-colors duration-200 block w-full sm:text-sm py-2.5 px-3 hover:border-emerald-400 mt-1" :disabled="!selectedSportId">
                 <option value="" x-text="selectedSportId ? (activeFederations.length ? 'Choisir une fédération...' : 'Aucune fédération pour ce sport') : 'Sélectionnez d\'abord un sport'"></option>
                 <template x-for="fed in activeFederations" :key="fed.id">
@@ -78,7 +78,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- Password -->
             <div class="group">
-                <x-input-label for="password" :value="__('Password')" class="group-focus-within:text-emerald-600 transition-colors" />
+                <x-input-label for="password" value="Mot de passe" class="group-focus-within:text-emerald-600 transition-colors" />
 
                 <x-text-input id="password" class="block mt-1 w-full"
                                 type="password"
@@ -90,7 +90,7 @@
 
             <!-- Confirm Password -->
             <div class="group">
-                <x-input-label for="password_confirmation" :value="__('Confirm Password')" class="group-focus-within:text-emerald-600 transition-colors" />
+                <x-input-label for="password_confirmation" value="Confirmer le mot de passe" class="group-focus-within:text-emerald-600 transition-colors" />
 
                 <x-text-input id="password_confirmation" class="block mt-1 w-full"
                                 type="password"
@@ -102,14 +102,14 @@
 
         <div class="mt-8">
             <x-primary-button class="w-full justify-center text-lg py-3">
-                {{ __('Create Account') }}
+                Créer un compte
             </x-primary-button>
         </div>
 
         <p class="mt-6 text-center text-sm text-gray-600">
-            Already have an account?
+            Vous avez déjà un compte ?
             <a href="{{ route('login') }}" class="font-medium text-emerald-600 hover:text-emerald-500 hover:underline transition-colors">
-                Sign in instead
+                Se connecter
             </a>
         </p>
     </form>

@@ -15,8 +15,8 @@ class ThemeResolverService
     public function resolveForUser(?User $user): array
     {
         $defaultTheme = [
-            'primary_color' => '#10B981', // Emerald 500
-            'secondary_color' => '#047857', // Emerald 700
+            'primary_color' => '#EA580C', // Orange 600
+            'secondary_color' => '#16A34A', // Green 600
             'logo_path' => null,
             'theme_mode' => 'system',
             'settings' => [],

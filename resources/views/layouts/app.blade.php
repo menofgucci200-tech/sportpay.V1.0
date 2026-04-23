@@ -16,8 +16,8 @@
         @if(isset($currentTheme))
         <style>
             :root {
-                --color-primary: {{ $currentTheme['primary_color'] ?? '#10B981' }};
-                --color-secondary: {{ $currentTheme['secondary_color'] ?? '#047857' }};
+                --color-primary: {{ $currentTheme['primary_color'] ?? '#EA580C' }};
+                --color-secondary: {{ $currentTheme['secondary_color'] ?? '#16A34A' }};
             }
         </style>
         @endif

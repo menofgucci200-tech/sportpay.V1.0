@@ -13,10 +13,10 @@ class DashboardController extends Controller
     public function index()
     {
         $stats = [
-            'users_count' => User::count(),
+            'athletes_count' => User::role('athlete')->count(),
             'clubs_count' => Club::count(),
             'federations_count' => Federation::count(),
-            'payments_count' => 0, // Placeholder
+            'publications_count' => \App\Models\Publication::count(),
         ];
 
         return view('admin.dashboard', compact('stats'));
